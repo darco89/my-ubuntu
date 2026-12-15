@@ -1,0 +1,30 @@
+# OS generated files (Windows)
+.DS_Store
+Thumbs.db
+
+# VS Code
+*.code-workspace
+
+# Shell script backups
+*.sh.bak
+*.sh~
+
+# PowerShell outputs
+*.ps1.out
+
+# auxiliary files
+*.aux
+
+# Agent
+USER.md
+SOUL.md
+AGENTS.md
+
+# Windows shortcuts
+*.lnk
+*.ini
+
+# Old and temporary directories
+.old/
+temp/
+tmp/
