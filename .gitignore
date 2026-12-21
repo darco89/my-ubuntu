@@ -4,6 +4,7 @@ Thumbs.db
 
 # VS Code
 *.code-workspace
+.vscode
 
 # Shell script backups
 *.sh.bak
@@ -16,6 +17,7 @@ Thumbs.db
 *.aux
 
 # Agent
+.github
 USER.md
 SOUL.md
 AGENTS.md

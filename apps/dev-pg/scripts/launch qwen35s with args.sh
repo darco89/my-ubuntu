@@ -1,0 +1,1 @@
+exec bash -lic 'qwen35s "$@"' _ "$@"
