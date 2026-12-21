@@ -1,7 +1,20 @@
 #!/usr/bin/env bash
 
+# Source .bash_aliases to load the variable
+if [[ -f ~/.bash_aliases ]]; then
+    source ~/.bash_aliases
+fi
+
+# Now use the variable directly
+if [[ -z "$LLAMA_DIAGNOSIS_DIR" ]]; then
+    echo "Error: LLAMA_DIAGNOSIS_DIR is not set" >&2
+    exit 1
+fi
+
+out_dir="${LLAMA_DIAGNOSIS_DIR}/"
+mkdir -p "$out_dir"
 timestamp=$(date '+%Y-%m-%d_%H-%M-%S')
-output="/mnt/k/Arco/Dev/Projects/ai_models/diagnosis/llama-snapshot-${timestamp}.txt"
+output="${out_dir}/llama-snapshot-${timestamp}.txt"
 
 {
     echo "=================================================="
