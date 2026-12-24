@@ -60,10 +60,10 @@ monitor_llama() {
 }
 
 monitor_snapshot() {
-    if bash -lic 'alias diagnosis-ss' &>/dev/null; then
-        bash -lic 'diagnosis-ss'
+    if bash -lic 'alias diagnosis-llama-ss' &>/dev/null; then
+        bash -lic 'diagnosis-llama-ss'
     else
-        printf "${RED}Snapshot alias diagnosis-ss not found.${RESET}\n"
+        printf "${RED}Snapshot alias diagnosis-llama-ss not found.${RESET}\n"
     fi
 }
 # ============================================================

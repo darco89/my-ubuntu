@@ -1,9 +1,7 @@
 
 #!/usr/bin/env bash
 
-# PRELOAD
-
-# load system utils (colors)
+# Pre load system utils
 source "$UBUNTU_SCRIPTS/utils.sh"
 
 # PREVALIDATIONS
@@ -18,19 +16,19 @@ cd "$HOME/AI/llama.cpp" || {
     exec bash -l
 }
 
-# CONSTANTS
-
 # MAP between 
     # ALIASES (key, ~/.bash_aliases alias) and
     # MODEL (value, any string) 
 declare -A MODEL_NAME=(
-    [granite42]="Granite 4.2 3B"
-    [qwen35s]="Qwen3.5 4B (Text only)"
+    [granite42Q4]="Granite 4.2 3B Q4"
+    [granite42Q5]="Granite 4.2 3B Q5"
     [qwen35v]="Qwen3.5 4B (Vision - F16)"
     [gemma4s]="Gemma4 2B Q5 (Text only)"
     [gemma4v]="Gemma4 2B Q5 (Vision - F16"
     [nanbeigeQ4]="Nanbeige4.3 3B Q4"
     [nanbeigeQ5]="Nanbeige4.3 3B Q5"
+  # Demoted models - not in use
+    [qwen35s]="Qwen3.5 4B (Text only - Twoodys)"
 )
 
 # ============================================================
@@ -72,11 +70,11 @@ launch_server() {
 while true; do
     clear
     echo
-    printf "${BLUE}=======================================================${RESET}\n"
+    printf "${BLUE}==========================================================${RESET}\n"
     echo
-    printf "          ${BOLD}LLAMA MODEL LAUNCHER${RESET}\n"
+    printf "        ${BOLD}MYLAL - MY LLAMA AGENT-MODELS LAUNCHER${RESET}\n"
     echo
-    printf "${BLUE}=======================================================${RESET}\n"
+    printf "${BLUE}==========================================================${RESET}\n"
     if server_is_running; then
         if [[ -n "$active_model" ]]; then
             printf "  Server status: ${GREEN}RUNNING - %s${RESET}\n" "$active_model"
@@ -85,24 +83,25 @@ while true; do
         fi
     else
         active_model=""
-        printf "  Server status: ${YELLOW}STOPPED${RESET}\n"
+        printf "  ${YELLOW}${BOLD}Server status:${RESET} ${YELLOW}STOPPED${RESET}\n"
     fi
-    printf "${CYAN}-------------------------------------------------------${RESET}\n"
+    printf "${CYAN}----------------------------------------------------------${RESET}\n"
     echo
-    printf "  ${CYAN}1)${RESET} Start ${BOLD}Nanbeige4.3-3B-i1Q5 ${RESET}      ${YELLOW}(slow)${RESET}\n"
-    printf "  ${CYAN}2)${RESET} Start ${BOLD}Nanbeige4.3-3B-i1Q4 ${RESET}      ${YELLOW}(slow++)${RESET}\n"
-    printf "  ${CYAN}3)${RESET} Start ${GRAY}Granite 4.2 3B Q4_K_M ${RESET}    ${GREEN}(OK, fastest)${RESET}\n"
-    printf "  ${CYAN}4)${RESET} Start ${GREEN}${DIM}Qwen3.5 4B S Q4_K_M ${RESET}      ${GREEN}(OK, fast)${RESET}\n"
-    printf "  ${CYAN}5)${RESET} Start ${GREEN}${BOLD}Qwen3.5 4B V Q4/F16 ${RESET}      ${CYAN}${BOLD}(OK, Testing vision)${RESET}\n"
-    printf "  ${CYAN}6)${RESET} Start ${BLUE}${BOLD}Gemma4-E2B-i1-Q5 ${RESET}         ${GREEN}(OK, fast)${RESET}\n"
-    printf "  ${CYAN}7)${RESET} Start ${BLUE}${BOLD}Gemma4-E2B-i1-Q5 mmproj ${RESET}  ${CYAN}${BOLD}(OK, Testing vision)${RESET}\n"
+    printf "  ${CYAN}1)${RESET} Start ${BOLD}Nanbeige4.3 3B i1Q5 ${RESET}           ${YELLOW}${BOLD}(Good but slow)${RESET}\n"
+    printf "  ${CYAN}2)${RESET} Start ${BOLD}Nanbeige4.3 3B i1Q4 ${RESET}           ${YELLOW}${BOLD}(slow++)${RESET}\n"
+    printf "  ${CYAN}3)${RESET} Start ${GRAY}Granite 4.2 3B Q4_K_M ${RESET}         ${GREEN}(testing - coder)${RESET}\n"
+    printf "  ${CYAN}4)${RESET} Start ${GRAY}Granite 4.2 3B Q5 iMatrix ${RESET}     ${GREEN}(daily driver - coder)${RESET}\n"
+  #  printf "  ${CYAN}4)${RESET} Start ${GREEN}Twoodys' Qwen3.5 4B Q4_K_M ${RESET}             ${GREEN}(standard)${RESET}\n"
+    printf "  ${CYAN}5)${RESET} Start ${GREEN}${BOLD}Qwen3.5 4B Q4 | mmproj F16 ${RESET}    ${CYAN}${BOLD}(for vision)${RESET}\n"
+  #  printf "  ${CYAN}6)${RESET} Start ${BLUE}${BOLD}Gemma4-E2B i1 Q5 ${RESET}             ${GREEN}(standard)${RESET}\n"
+    printf "  ${CYAN}7)${RESET} Start ${BLUE}${BOLD}Gemma4-E2B i1 Q5 | mmproj F16${RESET}  ${CYAN}${BOLD}(vision+audio)${RESET}\n"
     echo
-    printf "${YELLOW}${DIM}-------------------------------------------------------${RESET}\n"
+    printf "${YELLOW}----------------------------------------------------------${RESET}\n"
     printf "${RED}${BOLD}  9)${RESET} Go back to MULE            ${CYAN}(Exit to MULE)${RESET}\n"
     printf "${RED}${BOLD}  0)${RESET} Exit application           ${CYAN}(Go Back)${RESET}\n"
-    printf "${YELLOW}${DIM}-------------------------------------------------------${RESET}\n"
+    printf "${YELLOW}----------------------------------------------------------${RESET}\n"
     echo
-    printf "${YELLOW}Select a command: ${RESET}"
+    printf "${YELLOW}${BOLD}Select a command: ${RESET}"
     read -r choice
 
     case "$choice" in
@@ -116,11 +115,11 @@ while true; do
             ;;
         3)
             # alias: granite42
-            launch_server granite42
+            launch_server granite42Q4
             ;;
         4)
-            # alias: qwen35s
-            launch_server qwen35s
+            # alias: graniteQ5
+            launch_server granite42Q5
             ;;
         5)
             # alias: qwen35v
@@ -136,6 +135,12 @@ while true; do
             # alias: nanbeige
             launch_server gemma4v
             ;;
+            
+        # 8)
+        #     # alias: qwen35s
+        #     launch_server qwen35s
+        #     ;;
+        
         9)
             clear
             bash -lic mule

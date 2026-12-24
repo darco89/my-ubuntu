@@ -6,12 +6,12 @@ if [[ -f ~/.bash_aliases ]]; then
 fi
 
 # Now use the variable directly
-if [[ -z "$LLAMA_DIAGNOSIS_DIR" ]]; then
-    echo "Error: LLAMA_DIAGNOSIS_DIR is not set" >&2
+if [[ -z "$MUMON_DIAGNOSIS_DIR" ]]; then
+    echo "Error: MUMON_DIAGNOSIS_DIR is not set" >&2
     exit 1
 fi
 
-out_dir="${LLAMA_DIAGNOSIS_DIR}/"
+out_dir="${MUMON_DIAGNOSIS_DIR}/"
 mkdir -p "$out_dir"
 timestamp=$(date '+%Y-%m-%d_%H-%M-%S')
 output="${out_dir}/llama-snapshot-${timestamp}.txt"
