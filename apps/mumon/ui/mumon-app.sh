@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
 
-# Source the shared preferences (e.g., colors,etc) 
+# PRELOAD & PREVALIDATION
+if [[ -z "${UBUNTU_SCRIPTS:-}" ]]; then
+    echo "Error: UBUNTU_SCRIPTS is not set." >&2
+    exit 1
+fi
+
+if [[ ! -f "$UBUNTU_SCRIPTS/utils.sh" ]]; then
+    echo "Error: utils.sh not found at $UBUNTU_SCRIPTS/utils.sh" >&2
+    exit 1
+fi
+
+# Pre load system utils
 source "$UBUNTU_SCRIPTS/utils.sh"
 
 clear
@@ -60,10 +71,10 @@ monitor_llama() {
 }
 
 monitor_snapshot() {
-    if bash -lic 'alias diagnosis-ss' &>/dev/null; then
-        bash -lic 'diagnosis-ss'
+    if bash -lic 'alias diagnosis-llama-ss' &>/dev/null; then
+        bash -lic 'diagnosis-llama-ss'
     else
-        printf "${RED}Snapshot alias diagnosis-ss not found.${RESET}\n"
+        printf "${RED}Snapshot alias diagnosis-llama-ss not found.${RESET}\n"
     fi
 }
 # ============================================================
