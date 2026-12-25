@@ -1,14 +1,22 @@
-
 #!/usr/bin/env bash
+
+# PRELOAD & PREVALIDATION
+if [[ -z "${UBUNTU_SCRIPTS:-}" ]]; then
+    echo "Error: UBUNTU_SCRIPTS is not set." >&2
+    exit 1
+fi
+
+if [[ ! -f "$UBUNTU_SCRIPTS/utils.sh" ]]; then
+    echo "Error: utils.sh not found at $UBUNTU_SCRIPTS/utils.sh" >&2
+    exit 1
+fi
 
 # Pre load system utils
 source "$UBUNTU_SCRIPTS/utils.sh"
 
-# PREVALIDATIONS
-
 # get proper launchers Scripts directory
-START_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-SCRIPT_DIR="$START_DIR/scripts"
+# START_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# SCRIPT_DIR="$START_DIR/scripts"
 
 # check llama.cpp is where predicted - launch from here.
 cd "$HOME/AI/llama.cpp" || {
@@ -23,11 +31,11 @@ declare -A MODEL_NAME=(
     [granite42Q4]="Granite 4.2 3B Q4"
     [granite42Q5]="Granite 4.2 3B Q5"
     [qwen35v]="Qwen3.5 4B (Vision - F16)"
-    [gemma4s]="Gemma4 2B Q5 (Text only)"
     [gemma4v]="Gemma4 2B Q5 (Vision - F16"
     [nanbeigeQ4]="Nanbeige4.3 3B Q4"
     [nanbeigeQ5]="Nanbeige4.3 3B Q5"
   # Demoted models - not in use
+    [gemma4s]="Gemma4 2B Q5 (Text only)"
     [qwen35s]="Qwen3.5 4B (Text only - Twoodys)"
 )
 

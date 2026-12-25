@@ -5,34 +5,37 @@
 #    ~/.bash_aliases was modified to be extended by this script.  #
 # ================================================================#
 
-# Ubuntu system - apps installed
-### hugging face
-alias hf="$HOME/AI/hugf-env/bin/hf"
-
-# My Ubuntu Apps 
+# > My Ubuntu Apps 
+## App: Mule
 alias mule='bash "$UBUNTU_APPS/mule/ui/mule-app.sh"'
+## App: My Ubuntu Monitor
 alias mumon='bash "$UBUNTU_APPS/mumon/ui/mumon-app.sh"'
+## App: Dev Playground
 alias devpg='bash "$DEVPG_HOME/ui/devpg-app.sh"'
+## App: My Llama Agents Model Launcher
 alias mylal='bash "$MYLAL_HOME/ui/mylal-app.sh"'
 
-## My Llama
+## -> App Mylal - My Llama Launchers
 ### Launch Granite 4.2 3B Q4
-alias granite42Q4='bash "$MYLAL_SCRIPTS_DIR/granite4.2-3B.sh"'
+alias granite42Q4='bash "$MYLAL_SCRIPTS_LAUNCH/granite4.2-3B.sh"'
 ### Launch Granite 4.2 3B Q5
-alias granite42Q5='bash "$MYLAL_SCRIPTS_DIR/granite4.2-3B-Q5.sh"'
+alias granite42Q5='bash "$MYLAL_SCRIPTS_LAUNCH/granite4.2-3B-Q5.sh"'
 ### Launch Qwen 3.5 INSTRUCT 4B Q4 [STANDARD]
-alias qwen35s='bash "$MYLAL_SCRIPTS_DIR/qwen3.5-4B.sh"'
-alias log_qwen35s='bash "$MYLAL_SCRIPTS_DIR/qwen3.5-4B.sh" verb'
+alias qwen35s='bash "$MYLAL_SCRIPTS_LAUNCH/qwen3.5-4B.sh"'
 ### Launch Qwen 3.5 INSTRUCT 4B Q4 [W/ VISION]
-alias qwen35v='bash "$MYLAL_SCRIPTS_DIR/qwen3.5-4B-vision.sh"'
-### Nanbeige
-alias nanbeigeQ4='bash "$MYLAL_SCRIPTS_DIR/nanbeige4.3-3B-i1Q4.sh"'
-alias nanbeigeQ5='bash "$MYLAL_SCRIPTS_DIR/nanbeige4.3-3B-i1Q5.sh"'
-### Gemma4
-alias gemma4s='bash "$MYLAL_SCRIPTS_DIR/gemma4-2B-Q5s.sh"'
-### Gemma4vision
-alias gemma4v='bash "$MYLAL_SCRIPTS_DIR/gemma4-2B-Q5v.sh"'
+alias qwen35v='bash "$MYLAL_SCRIPTS_LAUNCH/qwen3.5-4B-vision.sh"'
+### Launch Nanbeige
+alias nanbeigeQ4='bash "$MYLAL_SCRIPTS_LAUNCH/nanbeige4.3-3B-i1Q4.sh"'
+alias nanbeigeQ5='bash "$MYLAL_SCRIPTS_LAUNCH/nanbeige4.3-3B-i1Q5.sh"'
+### Launch Gemma4
+alias gemma4s='bash "$MYLAL_SCRIPTS_LAUNCH/gemma4-2B-Q5s.sh"'
+### Launch Gemma4vision
+alias gemma4v='bash "$MYLAL_SCRIPTS_LAUNCH/gemma4-2B-Q5v.sh"'
 
-## Mumon 
+## -> App Mumon - My Ubuntu Monitor
+
 ### Save diagnostics snapshot
 alias diagnosis-llama-ss='bash "$MUMON_DIAGNOSIS_DIR/llama-snapshot.sh"'
+
+# > Temp aliases
+alias log_qwen35s='bash "$MYLAL_SCRIPTS_LAUNCH/qwen3.5-4B.sh" verb'
