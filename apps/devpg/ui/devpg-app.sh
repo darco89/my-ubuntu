@@ -1,5 +1,15 @@
-
 #!/usr/bin/env bash
+
+# PRELOAD & PREVALIDATION
+if [[ -z "${UBUNTU_SCRIPTS:-}" ]]; then
+    echo "Error: UBUNTU_SCRIPTS is not set." >&2
+    exit 1
+fi
+
+if [[ ! -f "$UBUNTU_SCRIPTS/utils.sh" ]]; then
+    echo "Error: utils.sh not found at $UBUNTU_SCRIPTS/utils.sh" >&2
+    exit 1
+fi
 
 # PRELOAD
 source "$UBUNTU_SCRIPTS/utils.sh"
@@ -36,7 +46,7 @@ while true; do
 
     case "$choice" in
         1)
-            exec bash "$START_DIR/dev-pg-execute.sh"
+            exec bash "$START_DIR/devpg-execute.sh"
             ;;
         9)
             clear

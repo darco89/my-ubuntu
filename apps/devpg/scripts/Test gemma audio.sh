@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+
+# Script to test audio request via curl
+# args1: audio path as the first launcher parameter (windows or unix format)
+
 set -euo pipefail
 
 SERVER_URL="${LLAMA_SERVER_URL:-http://127.0.0.1:8080}"

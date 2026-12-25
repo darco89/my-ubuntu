@@ -1,29 +1,34 @@
 
 #!/usr/bin/env bash
+# PRELOAD & PREVALIDATION
+if [[ -z "${UBUNTU_SCRIPTS:-}" ]]; then
+    echo "Error: UBUNTU_SCRIPTS is not set." >&2
+    exit 1
+fi
 
-# PRELOAD
+if [[ ! -f "$UBUNTU_SCRIPTS/utils.sh" ]]; then
+    echo "Error: utils.sh not found at $UBUNTU_SCRIPTS/utils.sh" >&2
+    exit 1
+fi
+
 source "$UBUNTU_SCRIPTS/utils.sh"
 
+if [[ -z "${DEVPG_SCRIPTS_DIR:-}" || ! -d "$DEVPG_SCRIPTS_DIR" ]]; then
+    echo "Error: DEVPG_SCRIPTS_DIR is not set or is not a directory: ${DEVPG_SCRIPTS_DIR:-<empty>}" >&2
+    exit 1
+fi
+
 # PATHS
-START_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 SCRIPT_DIR="$DEVPG_SCRIPTS_DIR"
 DISPLAY_DIR="${SCRIPT_DIR#"$UBUNTU_APPS"}"
 
 # SUPPORTED SCRIPT TYPES
 declare -A INTERPRETERS=(
+    [ps1]="pwsh"
     [sh]="bash"
     [bash]="bash"
     [py]="python3"
-    [pl]="perl"
-    [rb]="ruby"
     [js]="node"
-    [mjs]="node"
-    [cjs]="node"
-    [php]="php"
-    [lua]="lua"
-    [ps1]="pwsh"
-    [r]="Rscript"
-    [awk]="awk"
 )
 
 SCRIPT_FILES=()
@@ -87,16 +92,14 @@ execute_script() {
     echo "-------------------------------------------------------"
 
     case "$extension" in
-        sh|bash) bash -lic '"$@"' _ "$file" "${params[@]}" ;;
-        py)      python3 "$file" "${params[@]}" ;;
-        pl)      perl "$file" "${params[@]}" ;;
-        rb)      ruby "$file" "${params[@]}" ;;
-        js|mjs|cjs) node "$file" "${params[@]}" ;;
-        php)     php "$file" "${params[@]}" ;;
-        lua)     lua "$file" "${params[@]}" ;;
-        ps1)     pwsh -File "$file" "${params[@]}" ;;
-        r)       Rscript "$file" "${params[@]}" ;;
-        awk)     awk -f "$file" "${params[@]}" ;;
+        sh|bash)
+            bash -lic '"$@"' _ "$file" "${params[@]}" ;;
+        py)
+            python3 "$file" "${params[@]}" ;;
+        js)
+            node "$file" "${params[@]}" ;;
+        ps1)
+            pwsh -File "$file" "${params[@]}" ;;
     esac
 
     local exit_code=$?
@@ -147,7 +150,7 @@ while true; do
 
     case "$choice" in
         9)
-            exec bash "$START_DIR/dev-playground.sh"
+            exec bash -lic devpg
             ;;
         0)
             clear
