@@ -7,7 +7,7 @@
 
 # > My Ubuntu Apps 
 ## App: Mule
-alias mule='bash "$UBUNTU_APPS/mule/ui/mule-app.sh"'
+alias mule='bash "$UBUNTU_APPS/mule/mule-app.sh"'
 ## App: My Ubuntu Monitor
 alias mumon='bash "$UBUNTU_APPS/mumon/ui/mumon-app.sh"'
 ## App: Dev Playground
