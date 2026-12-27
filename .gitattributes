@@ -1,2 +1,3 @@
+# Prevents default git behavior of using CRLF as line-endings "à lá Windows"
 * text=auto
 *.sh text eol=lf

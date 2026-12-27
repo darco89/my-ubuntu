@@ -16,21 +16,21 @@ alias devpg='bash "$DEVPG_HOME/ui/devpg-app.sh"'
 alias mylal='bash "$MYLAL_HOME/ui/mylal-app.sh"'
 
 ## -> App Mylal - My Llama Launchers
-### Launch Granite 4.2 3B Q4
-alias granite42Q4='bash "$MYLAL_SCRIPTS_LAUNCH/granite4.2-3B-Q4.sh"'
-### Launch Granite 4.2 3B Q5
-alias granite42Q5='bash "$MYLAL_SCRIPTS_LAUNCH/granite4.2-3B-Q5.sh"'
-### Launch Qwen 3.5 INSTRUCT 4B Q4 [STANDARD]
-alias qwen35s='bash "$MYLAL_SCRIPTS_LAUNCH/qwen3.5-4B.sh"'
-### Launch Qwen 3.5 INSTRUCT 4B Q4 [W/ VISION]
-alias qwen35v='bash "$MYLAL_SCRIPTS_LAUNCH/qwen3.5-4B-vision.sh"'
 ### Launch Nanbeige
 alias nanbeigeQ4='bash "$MYLAL_SCRIPTS_LAUNCH/nanbeige4.3-3B-i1Q4.sh"'
 alias nanbeigeQ5='bash "$MYLAL_SCRIPTS_LAUNCH/nanbeige4.3-3B-i1Q5.sh"'
-### Launch Gemma4
-alias gemma4s='bash "$MYLAL_SCRIPTS_LAUNCH/gemma4-2B-Q5s.sh"'
+### Launch Granite 4.2 3B Q5
+alias granite42Q5='bash "$MYLAL_SCRIPTS_LAUNCH/granite4.2-3B-Q5.sh"'
+### Launch Qwen 3.5 INSTRUCT 4B Q4 [W/ VISION]
+alias qwen35v='bash "$MYLAL_SCRIPTS_LAUNCH/qwen3.5-4B-Q4-vision.sh"'
 ### Launch Gemma4vision
 alias gemma4v='bash "$MYLAL_SCRIPTS_LAUNCH/gemma4-2B-Q5v.sh"'
+### Launch Gemma4
+alias gemma4s='bash "$MYLAL_SCRIPTS_LAUNCH/gemma4-2B-Q5s.sh"'
+### Launch Qwen 3.5 INSTRUCT 4B Q4 [STANDARD]
+alias qwen35s='bash "$MYLAL_SCRIPTS_LAUNCH/qwen3.5-4B.sh"'
+### Launch Granite 4.2 3B Q4
+alias granite42Q4='bash "$MYLAL_SCRIPTS_LAUNCH/granite4.2-3B-Q4.sh"'
 
 ## -> App Mumon - My Ubuntu Monitor
 
