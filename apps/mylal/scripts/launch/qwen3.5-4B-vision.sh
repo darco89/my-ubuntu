@@ -4,8 +4,8 @@
 
 cd "$HOME/AI/llama.cpp" || exit 1
 exec ./build/bin/llama-server \
-    -m ~/AI/models/Qwen3.5-4B/bartowskis/Qwen_Qwen3.5-4B-Q4_K_M.gguf \
-    --mmproj ~/AI/models/Qwen3.5-4B/bartowskis/mmproj-Qwen_Qwen3.5-4B-f16.gguf \
+    -m ~/AI/models/Qwen3.5-4B/iMatrix/Qwen_Qwen3.5-4B-Q4_K_M.gguf \
+    --mmproj ~/AI/models/Qwen3.5-4B/iMatrix/mmproj-Qwen_Qwen3.5-4B-f16.gguf \
     --host 127.0.0.1 \
     --port 8080 \
     -np 1 \

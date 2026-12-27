@@ -5,7 +5,7 @@ cd "$HOME/AI/llama.cpp" || exit 1
 
 #Q5 iMatrix
 exec ./build/bin/llama-server \
-    -m "$HOME/AI/models/Granite-4.2-3B/Q5-iMatrix/granite-4.2-3b-Q5_K_M.gguf" \
+    -m "$HOME/AI/models/Granite-4.2-3B-Q5/iMatrix/granite-4.2-3b-Q5_K_M.gguf" \
     --host 127.0.0.1 \
     --port 8080 \
     -np 1 \

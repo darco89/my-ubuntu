@@ -7,7 +7,7 @@
 
 # > My Ubuntu Apps 
 ## App: Mule
-alias mule='bash "$UBUNTU_APPS/mule/ui/mule-app.sh"'
+alias mule='bash "$UBUNTU_APPS/mule/mule-app.sh"'
 ## App: My Ubuntu Monitor
 alias mumon='bash "$UBUNTU_APPS/mumon/ui/mumon-app.sh"'
 ## App: Dev Playground
@@ -17,7 +17,7 @@ alias mylal='bash "$MYLAL_HOME/ui/mylal-app.sh"'
 
 ## -> App Mylal - My Llama Launchers
 ### Launch Granite 4.2 3B Q4
-alias granite42Q4='bash "$MYLAL_SCRIPTS_LAUNCH/granite4.2-3B.sh"'
+alias granite42Q4='bash "$MYLAL_SCRIPTS_LAUNCH/granite4.2-3B-Q4.sh"'
 ### Launch Granite 4.2 3B Q5
 alias granite42Q5='bash "$MYLAL_SCRIPTS_LAUNCH/granite4.2-3B-Q5.sh"'
 ### Launch Qwen 3.5 INSTRUCT 4B Q4 [STANDARD]
