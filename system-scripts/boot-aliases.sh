@@ -17,7 +17,7 @@ alias mylal='bash "$MYLAL_HOME/ui/mylal-app.sh"'
 
 ## -> App Mylal - My Llama Launchers
 ### Launch Granite 4.2 3B Q4
-alias granite42Q4='bash "$MYLAL_SCRIPTS_LAUNCH/granite4.2-3B.sh"'
+alias granite42Q4='bash "$MYLAL_SCRIPTS_LAUNCH/granite4.2-3B-Q4.sh"'
 ### Launch Granite 4.2 3B Q5
 alias granite42Q5='bash "$MYLAL_SCRIPTS_LAUNCH/granite4.2-3B-Q5.sh"'
 ### Launch Qwen 3.5 INSTRUCT 4B Q4 [STANDARD]

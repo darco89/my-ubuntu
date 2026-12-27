@@ -28,13 +28,13 @@ cd "$HOME/AI/llama.cpp" || {
     # ALIASES (key, ~/.bash_aliases alias) and
     # MODEL (value, any string) 
 declare -A MODEL_NAME=(
-    [granite42Q4]="Granite 4.2 3B Q4"
     [granite42Q5]="Granite 4.2 3B Q5"
     [qwen35v]="Qwen3.5 4B (Vision - F16)"
     [gemma4v]="Gemma4 2B Q5 (Vision - F16"
     [nanbeigeQ4]="Nanbeige4.3 3B Q4"
     [nanbeigeQ5]="Nanbeige4.3 3B Q5"
   # Demoted models - not in use
+    [granite42Q4]="Granite 4.2 3B Q4"
     [gemma4s]="Gemma4 2B Q5 (Text only)"
     [qwen35s]="Qwen3.5 4B (Text only - Twoodys)"
 )
@@ -97,11 +97,8 @@ while true; do
     echo
     printf "  ${CYAN}1)${RESET} Start ${BOLD}Nanbeige4.3 3B i1Q5 ${RESET}           ${YELLOW}${BOLD}(Good but slow)${RESET}\n"
     printf "  ${CYAN}2)${RESET} Start ${BOLD}Nanbeige4.3 3B i1Q4 ${RESET}           ${YELLOW}${BOLD}(slow++)${RESET}\n"
-    printf "  ${CYAN}3)${RESET} Start ${GRAY}Granite 4.2 3B Q4_K_M ${RESET}         ${GREEN}(testing - coder)${RESET}\n"
     printf "  ${CYAN}4)${RESET} Start ${GRAY}Granite 4.2 3B Q5 iMatrix ${RESET}     ${GREEN}(daily driver - coder)${RESET}\n"
-  #  printf "  ${CYAN}4)${RESET} Start ${GREEN}Twoodys' Qwen3.5 4B Q4_K_M ${RESET}             ${GREEN}(standard)${RESET}\n"
     printf "  ${CYAN}5)${RESET} Start ${GREEN}${BOLD}Qwen3.5 4B Q4 | mmproj F16 ${RESET}    ${CYAN}${BOLD}(for vision)${RESET}\n"
-  #  printf "  ${CYAN}6)${RESET} Start ${BLUE}${BOLD}Gemma4-E2B i1 Q5 ${RESET}             ${GREEN}(standard)${RESET}\n"
     printf "  ${CYAN}7)${RESET} Start ${BLUE}${BOLD}Gemma4-E2B i1 Q5 | mmproj F16${RESET}  ${CYAN}${BOLD}(vision+audio)${RESET}\n"
     echo
     printf "${YELLOW}----------------------------------------------------------${RESET}\n"
@@ -121,10 +118,10 @@ while true; do
             # alias: nanbeigeQ4
             launch_server nanbeigeQ4
             ;;
-        3)
+       # 3)
             # alias: granite42
-            launch_server granite42Q4
-            ;;
+            #launch_server granite42Q4
+        #    ;;
         4)
             # alias: graniteQ5
             launch_server granite42Q5
@@ -144,11 +141,6 @@ while true; do
             launch_server gemma4v
             ;;
             
-        # 8)
-        #     # alias: qwen35s
-        #     launch_server qwen35s
-        #     ;;
-        
         9)
             clear
             bash -lic mule
