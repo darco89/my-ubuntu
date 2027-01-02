@@ -8,6 +8,8 @@ _apps-configs-aux/
 
 # Agent
 .github
+codector-project.code-workspace
+llama-vscode-rules.md
 USER.md
 SOUL.md
 AGENTS.md
