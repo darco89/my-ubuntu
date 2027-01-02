@@ -31,10 +31,10 @@ declare -A MODEL_NAME=(
     [granite42Q5]="Granite 4.2 3B Q5"
     [qwen35v]="Qwen3.5 4B (Vision - F16)"
     [gemma4v]="Gemma4 2B Q5 (Audio & Vision - F16)"
-    [nanbeigeQ5]="Nanbeige4.3 3B Q5 (slow)"
+    [nanbeigeQ4]="Nanbeige4.3 3B Q4"
+    [nanbeigeQ5]="Nanbeige4.3 3B Q5 (spills?)"
     [qwen35Q5]="Qwen3.5 4B (Q5 - Textonly)"
   # Demoted models - not in use
-    [nanbeigeQ4]="Nanbeige4.3 3B Q4"
     [granite42Q4]="Granite 4.2 3B Q4"
     [gemma4s]="Gemma4 2B Q5 (Text only)"
     [qwen35s]="Qwen3.5 4B (Text only - Twoodys)"
@@ -96,11 +96,12 @@ while true; do
     fi
     printf "${CYAN}----------------------------------------------------------${RESET}\n"
     echo
-    printf "  ${CYAN}1)${RESET} Start ${BOLD}Nanbeige4.3 3B i1Q5 ${RESET}           ${YELLOW}${BOLD}(Good but slow)${RESET}\n"
-    printf "  ${CYAN}2)${RESET} Start ${GRAY}Granite 4.2 3B Q5 iMatrix ${RESET}     ${GREEN}(daily driver - coder)${RESET}\n"
-    printf "  ${CYAN}3)${RESET} Start ${GREEN}${BOLD}Qwen3.5 4B Q4 | mmproj F16 ${RESET}    ${CYAN}${BOLD}(for vision)${RESET}\n"
-    printf "  ${CYAN}4)${RESET} Start ${GREEN}${BOLD}Qwen3.5 4B Q5 | text only ${RESET} \n"
-    printf "  ${CYAN}5)${RESET} Start ${BLUE}${BOLD}Gemma4-E2B i1 Q5 | mmproj F16${RESET}  ${CYAN}${BOLD}(vision+audio)${RESET}\n"
+    printf "  ${CYAN}1)${RESET} Start ${BOLD}Nanbeige4.3 3B i1Q4 ${RESET}           ${YELLOW}${BOLD}(Good but slow)${RESET}\n"
+    printf "  ${CYAN}2)${RESET} Start ${BOLD}Nanbeige4.3 3B i1Q5 ${RESET}           ${YELLOW}${BOLD}(spills?)${RESET}\n"
+    printf "  ${CYAN}3)${RESET} Start ${GRAY}Granite 4.2 3B Q5 iMatrix ${RESET}     ${GREEN}(daily driver - coder)${RESET}\n"
+    printf "  ${CYAN}4)${RESET} Start ${GREEN}${BOLD}Qwen3.5 4B Q4 | mmproj F16 ${RESET}    ${CYAN}${BOLD}(for vision)${RESET}\n"
+    printf "  ${CYAN}5)${RESET} Start ${GREEN}${BOLD}Qwen3.5 4B Q5 | text only ${RESET} \n"
+    printf "  ${CYAN}6)${RESET} Start ${BLUE}${BOLD}Gemma4-E2B i1 Q5 | mmproj F16${RESET}  ${CYAN}${BOLD}(vision+audio)${RESET}\n"
     echo
     printf "${YELLOW}----------------------------------------------------------${RESET}\n"
     printf "${RED}${BOLD}  9)${RESET} Go back to MULE            ${CYAN}(Exit to MULE)${RESET}\n"
@@ -113,22 +114,26 @@ while true; do
     case "$choice" in
         1)
             # alias: nanbeigeQ5
-            launch_server nanbeigeQ5
+            launch_server nanbeigeQ4
             ;;
         2)
+            # alias: nanbeigeQ5
+            launch_server nanbeigeQ5
+            ;;
+        3)
             # alias: graniteQ5
             launch_server granite42Q5
             ;;
-        3)
+        4)
             # alias: qwen35v
             launch_server qwen35v
             ;;
-        4)
-            # alias: nanbeige
+        5)
+            # alias: qwen35Q5
             launch_server qwen35Q5
             ;;
-        5)
-            # alias: nanbeige
+        6)
+            # alias: gemma4v
             launch_server gemma4v
             ;;
         9)

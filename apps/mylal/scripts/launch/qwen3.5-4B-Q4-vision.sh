@@ -2,7 +2,7 @@
 
 # --no-mmproj-offload is making proj run on CPU, considerably reducing image processing speed
 
-cd "$HOME/AI/llama.cpp" || exit 1
+cd "$LLAMA_CPP_HOME" || exit 1
 
 # Usage: ./qwen3.5-4B.sh [full|low|off|auto]  (default: full)
 

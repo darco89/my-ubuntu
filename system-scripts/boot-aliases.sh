@@ -2,7 +2,7 @@
 # ================================================================#
 # > Aliases to run Scripts (stored in Windows)                    #
 #                                                                 #
-#    ~/.bash_aliases was modified to be extended by this script.  #
+#    ~/.bash_aliases was modified to source this script.          #
 # ================================================================#
 
 # > My Ubuntu Apps 

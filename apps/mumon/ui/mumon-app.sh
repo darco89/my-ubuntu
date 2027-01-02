@@ -143,7 +143,7 @@ while true; do
         4) 
             clear
             printf "${YELLOW}Watching GPU...${RESET}\n"
-            nvidia-smi ;;
+            watch -n 2 nvidia-smi ;;
         5) 
             clear
             printf "${YELLOW} Memory Monitor:${RESET}\n"

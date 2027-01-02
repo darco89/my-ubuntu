@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-cd "$HOME/AI/llama.cpp" || exit 1
+cd "$LLAMA_CPP_HOME" || exit 1
 
 # Usage: ./qwen3.5-4B-Q5.sh [full|low|off|auto]  (default: off)
 

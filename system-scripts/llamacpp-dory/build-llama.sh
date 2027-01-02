@@ -1,0 +1,1 @@
+cmake --build build --target llama-server --parallel 4

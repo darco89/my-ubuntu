@@ -20,7 +20,7 @@ case "${INPUT,,}" in
         REASONING_FLAGS=(--reasoning on)
         ;;
     low|short)
-        REASONING_FLAGS=(--reasoning on --reasoning-effort low)
+        REASONING_FLAGS=(--reasoning on --reasoning-effort low --no-reasoning-preserve)
         ;;
     off|fast|none|no|n)
         REASONING_FLAGS=(--reasoning off)
@@ -57,5 +57,4 @@ exec ./build/bin/llama-server \
     -t 8 -tb 8 \
     -b 2048 -ub 128 \
     --cache-ram 4096 \
-    --no-reasoning-preserve \
     "${REASONING_FLAGS[@]}"

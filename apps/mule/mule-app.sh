@@ -27,7 +27,7 @@ echo
     printf "${YELLOW}${BOLD} Ubuntu system information ${RESET}\n"
     printf "${CYAN}${BOLD}  1)${RESET} Edit aliases     ${CYAN}(code ~/.bash_aliases)${RESET}\n"
     printf "${CYAN}${BOLD}  2)${RESET} WSL information  ${CYAN}(uname -a, nproc)${RESET}\n"
-    printf "${CYAN}${BOLD}  3)${RESET} Disk space       ${CYAN}(df -h)${RESET}\n"
+    printf "${CYAN}${BOLD}  3)${RESET} CPU Processes    ${CYAN}(htop)${RESET}\n"
     echo
     printf "${YELLOW}${BOLD} Apps on Ubuntu ${RESET}\n"
     printf "${CYAN}${BOLD}  4)${RESET} System Monitor   ${CYAN}(App My-Monitor - custom Screen)${RESET}\n"
@@ -63,8 +63,8 @@ while true; do
             ;;
     
         3) 
-            printf "${RED}Disk Space Information:${RESET}\n"
-            df -h
+            printf "${RED}CPU Processes Information:${RESET}\n"
+            htop
             ;;
         4) 
             printf "${YELLOW}Starting System Monitor...${RESET}\n"
