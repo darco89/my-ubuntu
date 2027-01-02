@@ -24,7 +24,13 @@ case "${INPUT,,}" in
         REASONING_FLAGS=(--reasoning on --reasoning-format deepseek --reasoning-budget 512 --no-reasoning-preserve)
         ;;
     off|fast|none|no|n)
-        REASONING_FLAGS=(--reasoning off)
+        REASONING_FLAGS=(
+            --reasoning off
+            --temp 0.7
+            --top-p 0.8
+            --top-k 20
+            --min-p 0.00
+            --presence-penalty 1.5)
         ;;
     auto)
         REASONING_FLAGS=(--reasoning auto --reasoning-format deepseek --no-reasoning-preserve)

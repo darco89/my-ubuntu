@@ -30,8 +30,9 @@ cd "$HOME/AI/llama.cpp" || {
 declare -A MODEL_NAME=(
     [granite42Q5]="Granite 4.2 3B Q5"
     [qwen35v]="Qwen3.5 4B (Vision - F16)"
-    [gemma4v]="Gemma4 2B Q5 (Vision - F16"
-    [nanbeigeQ5]="Nanbeige4.3 3B Q5"
+    [gemma4v]="Gemma4 2B Q5 (Audio & Vision - F16)"
+    [nanbeigeQ5]="Nanbeige4.3 3B Q5 (slow)"
+    [qwen35Q5]="Qwen3.5 4B (Q5 - Textonly)"
   # Demoted models - not in use
     [nanbeigeQ4]="Nanbeige4.3 3B Q4"
     [granite42Q4]="Granite 4.2 3B Q4"
@@ -98,7 +99,8 @@ while true; do
     printf "  ${CYAN}1)${RESET} Start ${BOLD}Nanbeige4.3 3B i1Q5 ${RESET}           ${YELLOW}${BOLD}(Good but slow)${RESET}\n"
     printf "  ${CYAN}2)${RESET} Start ${GRAY}Granite 4.2 3B Q5 iMatrix ${RESET}     ${GREEN}(daily driver - coder)${RESET}\n"
     printf "  ${CYAN}3)${RESET} Start ${GREEN}${BOLD}Qwen3.5 4B Q4 | mmproj F16 ${RESET}    ${CYAN}${BOLD}(for vision)${RESET}\n"
-    printf "  ${CYAN}4)${RESET} Start ${BLUE}${BOLD}Gemma4-E2B i1 Q5 | mmproj F16${RESET}  ${CYAN}${BOLD}(vision+audio)${RESET}\n"
+    printf "  ${CYAN}4)${RESET} Start ${GREEN}${BOLD}Qwen3.5 4B Q5 | text only ${RESET} \n"
+    printf "  ${CYAN}5)${RESET} Start ${BLUE}${BOLD}Gemma4-E2B i1 Q5 | mmproj F16${RESET}  ${CYAN}${BOLD}(vision+audio)${RESET}\n"
     echo
     printf "${YELLOW}----------------------------------------------------------${RESET}\n"
     printf "${RED}${BOLD}  9)${RESET} Go back to MULE            ${CYAN}(Exit to MULE)${RESET}\n"
@@ -121,8 +123,11 @@ while true; do
             # alias: qwen35v
             launch_server qwen35v
             ;;
-
         4)
+            # alias: nanbeige
+            launch_server qwen35Q5
+            ;;
+        5)
             # alias: nanbeige
             launch_server gemma4v
             ;;
