@@ -1,0 +1,11 @@
+exec ./build/bin/llama-server \
+    -m "$HOME/AI/models/Dory2.0-4B/Nemotron-Labs-Dory2.0-4B-Q6_K.gguf" \
+    --alias dory \
+    --host 127.0.0.1 \
+    --port 8080 \
+    -ngl 99 -c 32768 -np 1 \
+    -fa on \
+    --jinja \
+    -b 512 -ub 128 \
+    -ctk q8_0 -ctv q8_0 \
+    --override-kv "dory2.num_loops=int:2,dory2.recurrent_kv_cache_mode=str:last_loop"
